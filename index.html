@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0f">
+<title>BaconderyStore</title>
+<style>
+:root{--bg:#09090d;--panel:#121219;--panel2:#181820;--line:#292934;--text:#f5f5f7;--muted:#9a9aa8;--purple:#9b7bff;--purple2:#7252df;--green:#36d399}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#09090deF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#c0a8ff,#6f4bdf);display:grid;place-items:center;color:#100b20;font-weight:950}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}.navlinks{display:flex;gap:24px;color:#c4c4ce;font-size:13px}.navlinks a:hover{color:white}.cartbtn,.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:#100b20;font-weight:800;cursor:pointer}.cartbtn{background:#1c1b25;color:white;border:1px solid var(--line)}.cartcount{background:var(--purple);color:#100b20;border-radius:20px;padding:2px 7px;margin-left:5px;font-size:11px}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #9b7bff55;border-radius:30px;color:#c7b7ff;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-3px;margin:22px 0 18px}h1 span{color:var(--purple)}.hero p{max-width:530px;color:var(--muted);line-height:1.8;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn.secondary{background:transparent;border:1px solid var(--line);color:white}.hero-card{min-height:300px;border:1px solid #9b7bff44;border-radius:26px;background:radial-gradient(circle at 70% 20%,#6547bd55,transparent 45%),linear-gradient(145deg,#1b1828,#101016);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.hero-card:after{content:"B";position:absolute;right:15px;top:10px;font-size:220px;font-weight:950;color:#ffffff08;line-height:1}.hero-card>*{position:relative;z-index:1}.hero-card .tag{color:#c6b5ff;font-size:11px;letter-spacing:2px}.hero-card strong{font-size:28px;max-width:260px;line-height:1.1}.hero-card p{font-size:13px;max-width:250px}.stats{display:flex;gap:25px}.stats b{font-size:19px;display:block}.stats span{font-size:10px;color:var(--muted);letter-spacing:1px}
+section{padding:38px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.sectionhead h2{font-size:28px;letter-spacing:-1px;margin:0 0 7px}.sectionhead p{color:var(--muted);font-size:13px;margin:0}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:white;outline:none}.search:focus{border-color:var(--purple)}.filter{background:var(--panel);border:1px solid var(--line);color:#ddd;border-radius:11px;padding:11px 13px;cursor:pointer}.filter.active{background:#30264e;border-color:#8c70e9;color:#e6dcff}
+.subfilters{display:none;gap:8px;flex-wrap:wrap;margin:-5px 0 18px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.subfilters.show{display:flex}.subfilter{background:#171720;border:1px solid var(--line);color:#cfcbd9;border-radius:9px;padding:9px 13px;cursor:pointer;font-size:12px}.subfilter.active{background:#30264e;border-color:#8c70e9;color:#e6dcff}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#765ac4}.prodtop{display:flex;justify-content:space-between;align-items:center}.fruiticon{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#29233c,#191622);display:grid;place-items:center;font-size:27px}.stock{font-size:10px;color:var(--green);background:#153328;padding:5px 8px;border-radius:20px}.product h3{font-size:16px;margin:15px 0 5px}.product .desc{color:var(--muted);font-size:11px;min-height:30px}.price{font-size:18px;font-weight:850;margin:15px 0}.price small{font-size:10px;color:var(--muted);font-weight:500}.add{width:100%;background:#24212f;color:#e8e0ff;border:1px solid #51416f;padding:10px;border-radius:10px;font-weight:750;cursor:pointer}.add:hover{background:#392d58}.add:disabled{opacity:.4;cursor:not-allowed}
+.stock.out{color:#ff9b9b;background:#3b2028}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.trust div{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px}.trust b{display:block;font-size:13px;margin-bottom:5px}.trust span{font-size:11px;color:var(--muted)}
+footer{margin-top:45px;border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#101016;border-left:1px solid var(--line);padding:22px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:1px solid var(--line);background:var(--panel);color:white;border-radius:9px;padding:8px 11px;cursor:pointer}.cartitem{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.cartitem small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#24212f;border:1px solid var(--line);color:white;border-radius:7px;width:25px;height:25px;cursor:pointer}.total{display:flex;justify-content:space-between;margin:22px 0;font-size:17px;font-weight:850}.checkout{width:100%;padding:14px;border:0;border-radius:12px;background:#25d366;color:#062b13;font-weight:850;cursor:pointer}.empty{color:var(--muted);text-align:center;padding:45px 10px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:55px}.hero-card{min-height:230px}.navlinks{display:none}}
+@media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}.grid{gap:9px}.product{padding:11px}.product h3{font-size:14px}.price{font-size:16px}.trust{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}h1{letter-spacing:-2px}}
+
+@media(max-width:520px){
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><div class="logo">B</div><div>BACONDERYSTORE</div></a>
+ <nav class="navlinks"><a href="#home">Beranda</a><a href="#catalog">Katalog</a><a href="#about">Keunggulan</a></nav>
+ <button class="cartbtn" onclick="openCart()">Keranjang <span class="cartcount" id="count">0</span></button>
+</div></header>
+<main>
+<div class="wrap hero" id="home">
+ <div><div class="eyebrow"><span class="dot"></span> GAME ITEMS MARKETPLACE</div>
+ <h1>Trade smart.<br><span>Play better.</span></h1>
+ <p>Selamat datang di BaconderyStore. Temukan fruit, gamepass dan jasa joki dengan proses pemesanan yang praktis, aman, dan terpercaya melalui komunikasi langsung melalui WhatsApp.</p>
+ <div class="actions"><a class="btn" href="#catalog">Lihat katalog <span aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-left:5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span></a><a class="btn secondary" href="#about">Kenali toko</a></div>
+ </div>
+ <div class="hero-card"><div class="tag">WELCOME TO BACONDERYSTORE</div><div><strong>Tempat transaksi game jadi lebih simpel.</strong><p>Pilih item, masukkan ke keranjang, lalu lanjutkan pesanan melalui WhatsApp.</p></div><div class="stats"><div><b>01</b><span>PILIH ITEM</span></div><div><b>02</b><span>CHECKOUT</span></div><div><b>03</b><span>KONFIRMASI</span></div></div></div>
+</div>
+<section id="catalog"><div class="wrap">
+ <div class="sectionhead"><div><h2>Katalog pilihan</h2><p>Temukan item yang kamu cari.</p></div><p id="resultCount">Menampilkan produk</p></div>
+ <div class="tools"><input class="search" id="search" placeholder="Cari nama item..." oninput="renderProducts()"><button class="filter active" data-cat="Semua" onclick="setFilter('Semua',this)">Semua</button><button class="filter" data-cat="Fruit" onclick="setFilter('Fruit',this)">Fruit</button><button class="filter" data-cat="Limited" onclick="setFilter('Limited',this)">Limited</button><button class="filter" data-cat="Joki" onclick="setFilter('Joki',this)">Joki</button></div><div class="subfilters" id="fruitSubfilters"><button class="subfilter active" data-sub="Fruit" onclick="setSubFilter('Fruit',this)">Fruit</button><button class="subfilter" data-sub="Mutation" onclick="setSubFilter('Mutation',this)">Mutation</button><button class="subfilter" data-sub="Skin" onclick="setSubFilter('Skin',this)">Skin</button></div>
+ <div class="grid" id="products"></div>
+ <div class="trust" id="about"><div><b>✦ Pilihan item</b><span>Katalog disusun agar kamu mudah menemukan item.</span></div><div><b>◈ Konfirmasi langsung</b><span>Detail pesanan dikirim ke admin melalui WhatsApp.</span></div><div><b>⌁ Komunikasi mudah</b><span>Tanyakan stok dan ketentuan sebelum transaksi.</span></div></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b style="color:white">BACONDERYSTORE</b><div style="margin-top:6px">GAME ITEMS STORE</div></div><div>© <span id="year"></span> BaconderyStore. All rights reserved.</div></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Keranjang</h2><button class="close" onclick="closeCart()">Tutup ✕</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">Rp0</span></div><button class="checkout" onclick="checkout()">Lanjutkan via WhatsApp ↗</button><p style="font-size:10px;color:var(--muted);line-height:1.6">Pesanan akan dikirim ke WhatsApp admin untuk konfirmasi stok, harga, dan detail transaksi.</p></aside></div>
+<script>
+/* GANTI nomor di bawah dengan nomor WhatsApp admin, format internasional tanpa + atau spasi. */
+const WHATSAPP_NUMBER = "6285849520020";
+const products = [
+ {id:1,name:"Kitsune",category:"Fruit",icon:"🦊",price:40000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:2,name:"Gas",category:"Fruit",icon:"☁️",price:8000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:3,name:"Tiger",category:"Fruit",icon:"🐯",price:11000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:4,name:"Yeti",category:"Fruit",icon:"❄️",price:11000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:5,name:"Control",category:"Fruit",icon:"🌀",price:11000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:6,name:"Dough",category:"Fruit",icon:"🍩",price:4000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:7,name:"Lightning",category:"Fruit",icon:"⚡",price:4000,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:8,name:"Buddha",category:"Fruit",icon:"✨",price:2500,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:9,name:"Portal",category:"Fruit",icon:"🌀",price:2500,type:"Fruit",desc:"Item game • Harga contoh"},
+ {id:10,name:"Gas Hellfire",category:"Limited",icon:"🔥",price:0,type:"Mutation",desc:"Mutation Limited • Tanyakan harga"},
+ {id:11,name:"Gravity",category:"Fruit",icon:"🌌",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:12,name:"Mammoth",category:"Fruit",icon:"🦣",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:13,name:"T-Rex",category:"Fruit",icon:"🦖",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:14,name:"Spirit",category:"Fruit",icon:"👻",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:15,name:"Venom",category:"Fruit",icon:"🐍",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:16,name:"Shadow",category:"Fruit",icon:"🌑",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:17,name:"Magnet",category:"Fruit",icon:"🧲",price:0,type:"Fruit",desc:"Fruit • Tanyakan harga"},
+ {id:18,name:"Celebration Bomb",category:"Limited",icon:"🎉",price:0,type:"Skin",desc:"Skin Limited • Tanyakan harga"},
+ {id:19,name:"Green Lightning",category:"Limited",icon:"💚",price:0,type:"Skin",desc:"Skin Limited • Tanyakan harga"},
+ {id:20,name:"Torment Pain",category:"Limited",icon:"💥",price:0,type:"Skin",desc:"Skin Limited • Tanyakan harga"},
+ {id:21,name:"Fiend (Yeti)",category:"Limited",icon:"👹",price:0,type:"Mutation",desc:"Mutation Limited • Tanyakan harga"},
+ {id:22,name:"Runic Fiend (Yeti)",category:"Limited",icon:"🔮",price:0,type:"Mutation",desc:"Mutation Limited • Tanyakan harga"},
+ {id:23,name:"Werewolf (Tiger)",category:"Limited",icon:"🐺",price:0,type:"Mutation",desc:"Mutation Limited • Tanyakan harga"}
+];
+
+let cart={},filter="Semua",subFilter="Fruit";
+const defaultStocks = Object.fromEntries(products.map(p=>[p.id,0]));
+let stocks = {...defaultStocks};
+const API = "/.netlify/functions";
+function setStockStatus(message,isError=false){
+ const el=document.getElementById("stockStatus");
+ if(el){el.textContent=message;el.style.color=isError?"#ffaaaa":"var(--muted)";}
+}
+async function loadStocks(){
+ try{
+  const response=await fetch(`${API}/stocks`,{headers:{"Accept":"application/json"}});
+  if(!response.ok) throw new Error("Tidak dapat mengambil data stok.");
+  const data=await response.json();
+  stocks={...defaultStocks,...(data.stocks||{})};
+  renderProducts();
+ }catch(error){
+  console.error(error);
+  document.getElementById("resultCount").textContent="Stok belum terhubung — periksa konfigurasi database";
+ }
+}
+const rupiah=n=>n===0?"Tanyakan harga":"Rp"+n.toLocaleString("id-ID");
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const subbar=document.getElementById("fruitSubfilters");
+ subbar.classList.toggle("show",filter==="Fruit");
+ if(filter==="Joki"){document.getElementById("resultCount").textContent="Katalog joki";document.getElementById("products").innerHTML='<div class="coming-soon"><div><div style="font-size:38px">🎮</div><b>Joki — Coming Soon</b><p>Layanan joki sedang disiapkan. Nantikan informasi selanjutnya!</p></div></div>';return;}
+ let list=products.filter(p=>filter==="Semua"||((filter==="Fruit"||filter==="Limited")&&(filter==="Fruit"?p.category==="Fruit":p.category==="Limited")));
+ if(filter==="Fruit") list=list.filter(p=>p.type==="Fruit");
+ if(filter==="Limited") list=list.filter(p=>p.category==="Limited");
+ if(filter==="Fruit"&&subFilter!=="Fruit") list=products.filter(p=>p.type===subFilter);
+ list=list.filter(p=>p.name.toLowerCase().includes(q));
+ document.getElementById("resultCount").textContent=list.length+" produk";
+ document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="prodtop"><div class="fruiticon">${p.icon}</div><span class="stock ${Number(stocks[p.id]||0)>0?"":"out"}">${Number(stocks[p.id]||0)>0?"● Stok: "+Number(stocks[p.id]||0):"● Habis"}</span></div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${rupiah(p.price)} <small>/ item</small></div><button class="add" ${Number(stocks[p.id]||0)<=0?"disabled":""} onclick="addToCart(${p.id})">+ Tambah ke keranjang</button></article>`).join("")||'<div class="empty">Produk tidak ditemukan.</div>';
+}
+function setFilter(cat,el){filter=cat;subFilter="Fruit";document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));el.classList.add("active");document.querySelectorAll(".subfilter").forEach(b=>b.classList.toggle("active",b.dataset.sub==="Fruit"));renderProducts()}
+function setSubFilter(type,el){subFilter=type;document.querySelectorAll(".subfilter").forEach(b=>b.classList.remove("active"));el.classList.add("active");renderProducts()}
+function addToCart(id){if((cart[id]||0)>=Number(stocks[id]||0)){alert("Stok tidak mencukupi.");return}cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+function updateCart(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById("count").textContent=entries.reduce((s,[id,q])=>s+q,0);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartitem"><div><b>${p.name}</b><small>${rupiah(p.price)} × ${q}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Keranjang masih kosong.<br>Pilih item dari katalog untuk mulai.</div>';
+ let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ document.getElementById("total").textContent="Rp"+total.toLocaleString("id-ID");
+}
+function changeQty(id,n){const next=(cart[id]||0)+n;if(next>Number(stocks[id]||0)){alert("Jumlah melebihi stok tersedia.");return}cart[id]=next;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function checkout(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("Keranjang masih kosong.");return}
+ if(WHATSAPP_NUMBER.includes("x")){alert("Atur nomor WhatsApp admin terlebih dahulu pada bagian WHATSAPP_NUMBER di file website.");return}
+ let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} x${q} (${rupiah(p.price)})`});
+ let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ let msg=`Halo BaconderyStore, saya ingin melakukan pemesanan:\n\n${lines.join("\n")}\n\nTotal sementara: Rp${total.toLocaleString("id-ID")}\n\nMohon konfirmasi stok dan detail transaksinya.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();loadStocks();
+setInterval(loadStocks,30000);
+</script>
+</body></html>

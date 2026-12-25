@@ -1,0 +1,7 @@
+{
+  "name": "baconderystore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BaconderyStore with Netlify Functions and Supabase stock database",
+  "dependencies": {}
+}
